@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Console | Dhrubo Duti Biswas Portfolio</title>
+  <meta name="robots" content="noindex, nofollow">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <!-- Top Header Bar -->
+  <header class="admin-topbar">
+    <div class="topbar-brand">
+      <div class="topbar-logo">DHRUBO DUTI BISWAS</div>
+      <span class="topbar-badge">CV Management Console</span>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="adm-btn adm-btn-secondary" id="exportJsonBtn" title="Download site data as JSON">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        <span>Export Backup</span>
+      </button>
+
+      <label class="adm-btn adm-btn-secondary" style="cursor: pointer;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+        <span>Import JSON</span>
+        <input type="file" id="importJsonInput" accept=".json" style="display: none;">
+      </label>
+
+      <button class="adm-btn adm-btn-danger adm-btn-sm" id="resetDefaultsBtn" title="Reset to verified original CV">
+        Reset to Defaults
+      </button>
+
+      <a href="index.html" target="_blank" class="adm-btn adm-btn-primary">
+        <span>View Live Site ↗</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- App Layout -->
+  <div class="admin-layout">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="admin-sidebar">
+      <nav class="sidebar-nav-list">
+        <button class="nav-item-btn active" data-tab="dashboard">
+          <span>📊 Dashboard &amp; Stats</span>
+        </button>
+        <button class="nav-item-btn" data-tab="hero">
+          <span>👤 (01) Hero &amp; Identity</span>
+        </button>
+        <button class="nav-item-btn" data-tab="profile">
+          <span>📖 (02) Profile &amp; Pillars</span>
+        </button>
+        <button class="nav-item-btn" data-tab="experience">
+          <span>💼 (03) Experience Timeline</span>
+          <span class="nav-badge-count" id="badgeExp">4</span>
+        </button>
+        <button class="nav-item-btn" data-tab="work">
+          <span>📁 (04) Selected Work</span>
+          <span class="nav-badge-count" id="badgeWork">3</span>
+        </button>
+        <button class="nav-item-btn" data-tab="skills">
+          <span>⚡ (05) Skills &amp; Categories</span>
+          <span class="nav-badge-count" id="badgeSkills">7</span>
+        </button>
+        <button class="nav-item-btn" data-tab="education">
+          <span>🎓 (06) Education</span>
+          <span class="nav-badge-count" id="badgeEdu">3</span>
+        </button>
+        <button class="nav-item-btn" data-tab="certifications">
+          <span>📜 (07) Certifications</span>
+          <span class="nav-badge-count" id="badgeCerts">5</span>
+        </button>
+        <button class="nav-item-btn" data-tab="awards">
+          <span>🏆 (08) Awards &amp; Honors</span>
+          <span class="nav-badge-count" id="badgeAwards">3</span>
+        </button>
+        <button class="nav-item-btn" data-tab="beyond">
+          <span>🌐 (09) Beyond Marketing</span>
+        </button>
+        <button class="nav-item-btn" data-tab="inbox">
+          <span>📬 (10) Received Messages</span>
+          <span class="nav-badge-count" id="badgeInbox" style="background: var(--admin-accent); color: #141313;">0</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Workspace Pane -->
+    <main class="admin-main">
+      
+      <!-- =====================================================================
+           TAB: DASHBOARD
+           ===================================================================== -->
+      <section class="tab-pane active" id="pane-dashboard">
+        <div class="pane-header">
+          <div>
+            <h1 class="pane-title">Dashboard Overview</h1>
+            <p class="pane-desc">Manage every aspect of your personal digital CV with live browser synchronization.</p>
+          </div>
+          <button class="adm-btn adm-btn-primary" id="saveAllGlobalBtn">Save &amp; Publish</button>
+        </div>
+
+        <div class="adm-form-row">
+          <div class="adm-card">
+            <div class="adm-label">ACTIVE SECTIONS</div>
+            <div style="font-size: 2.25rem; font-weight: 800; color: var(--admin-accent);">10 Sections</div>
+            <p style="font-size: 0.8125rem; color: var(--admin-text-secondary);">Hero, Profile, Experience, Projects, Skills, Education, Certifications, Awards, Beyond Marketing &amp; Contact.</p>
+          </div>
+
+          <div class="adm-card">
+            <div class="adm-label">INQUIRIES RECEIVED</div>
+            <div style="font-size: 2.25rem; font-weight: 800; color: var(--admin-text-primary);" id="dashInquiriesCount">0 Notes</div>
+            <p style="font-size: 0.8125rem; color: var(--admin-text-secondary);">Direct messages submitted from recruiters or collaborators on the portfolio contact form.</p>
+          </div>
+
+          <div class="adm-card">
+            <div class="adm-label">STORAGE STATUS</div>
+            <div style="font-size: 2.25rem; font-weight: 800; color: var(--admin-success);">Live Sync</div>
+            <p style="font-size: 0.8125rem; color: var(--admin-text-secondary);">Any edits saved here are immediately active on your live index.html page.</p>
+          </div>
+        </div>
+
+        <div class="adm-card">
+          <div class="adm-card-header">
+            <h2 class="adm-card-title">Quick Content Access</h2>
+          </div>
+          <div class="adm-form-row">
+            <button class="adm-btn adm-btn-secondary" onclick="document.querySelector('[data-tab=experience]').click()">+ Add Experience Role</button>
+            <button class="adm-btn adm-btn-secondary" onclick="document.querySelector('[data-tab=work]').click()">+ Add Portfolio Project</button>
+            <button class="adm-btn adm-btn-secondary" onclick="document.querySelector('[data-tab=skills]').click()">+ Add Skill Category</button>
+            <button class="adm-btn adm-btn-secondary" onclick="document.querySelector('[data-tab=certifications]').click()">+ Add Certification</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           TAB: HERO & IDENTITY
+           ===================================================================== -->
+      <section class="tab-pane" id="pane-hero">
+        <div class="pane-header">
+          <div>
+            <h1 class="pane-title">Hero Section &amp; Identity</h1>
+            <p class="pane-desc">Edit your central hero headline, identity credentials, and verified credibility metrics.</p>
+          </div>
+          <button class="adm-btn adm-btn-primary" onclick="window.AdminController.saveHero()">Save Hero</button>
+        </div>
+
+        <div class="adm-card">
+          <div class="adm-card-header">
+            <h2 class="adm-card-title">Personal Identity</h2>
+          </div>
+          
+          <div class="adm-form-row">
+            <div class="adm-form-group">
+              <label class="adm-label" for="heroName">Full Name</label>
+              <input type="text" id="heroName" class="adm-input">
+            </div>
+            <div class="adm-form-group">
+              <label class="adm-label" for="heroRole1">Primary Role / Specialization</label>
+              <input type="text" id="heroRole1" class="adm-input">
+            </div>
+            <div class="adm-form-group">
+              <label class="adm-label" for="heroRole2">Secondary Credentials / Studies</label>
+              <input type="text" id="heroRole2" class="adm-input">
+            </div>
+          </div>
+
+          <div class="adm-form-group">
+            <label class="adm-label" for="heroIntro">Concise Hero Summary</label>
+            <textarea id="heroIntro" class="adm-textarea" rows="2"></textarea>
+          </div>
+        </div>
+
+        <div class="adm-card">
+          <div class="adm-card-header">
+            <h2 class="adm-card-title">Right-Side Editorial Statement</h2>
+          </div>
+          <div class="adm-form-row">
+            <div class="adm-form-group">
+              <label class="adm-label" for="heroHeadlineLead">Line 1</label>
+              <input type="text" id="heroHeadlineLead" class="adm-input" value="I TURN">
+            </div>
+            <div class="adm-form-group">
+              <label class="adm-label" for="heroHeadlineMid">Line 2</label>
+              <input type="text" id="heroHeadlineMid" class="adm-input" value="MARKETING">
+            </div>
+            <div class="adm-form-group">
+              <label class="adm-label" for="heroHeadlineMid2">Line 3</label>
+              <input type="text" id="heroHeadlineMid2" class="adm-input" value="INTO">
+            </div>
+            <div class="adm-form-group">
+              <label class="adm-label" for="heroHeadlineItalic">Line 4 (Italic Serif)</label>
+              <input type="text" id="heroHeadlineItalic" class="adm-input" value="MEASURABLE">
+            </div>
+            <div class="adm-form-group">
+              <label class="adm-label" for="heroHeadlineEnd">Line 5</label>
+              <input type="text" id="heroHeadlineEnd" class="adm-input" value="GROWTH.">
+            </div>
+          </div>
+        </div>
+
+        <div class="adm-card">
+          <div class="adm-card-header">
+            <h2 class="adm-card-title">Credibility Metrics Strip (4 Counters)</h2>
+          </div>
+          <div class="adm-form-row" id="heroMetricsContainer">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           TAB: PROFILE & PILLARS
+           ===================================================================== -->
+      <section class="tab-pane" id="pane-profile">
+        <div class="pane-header">
+          <div>
+            <h1 class="pane-title">Profile &amp; Strategic Pillars</h1>
+            <p class="pane-desc">Update your analytical biographical narrative and core foundational pillars.</p>
+          </div>
+          <button class="adm-btn adm-btn-primary" onclick="window.AdminController.saveProfile()">Save Profile</button>
+        </div>
+
+        <div class="adm-card">
+          <div class="adm-card-header">
+            <h2 class="adm-card-title">Biographical Narrative (Paragraphs)</h2>
+          </div>
+          <div class="adm-form-group">
+            <label class="adm-label" for="profileP1">Paragraph 1 (Introduction)</label>
+            <textarea id="profileP1" class="adm-textarea" rows="3"></textarea>
+          </div>
+          <div class="adm-form-group">
+            <label class="adm-label" for="profileP2">Paragraph 2 (Economics &amp; Unit Economics)</label>
+            <textarea id="profileP2" class="adm-textarea" rows="3"></textarea>
+          </div>
+          <div class="adm-form-group">
+            <label class="adm-label" for="profileP3">Paragraph 3 (Multi-Sector Journey)</label>
+            <textarea id="profileP3" class="adm-textarea" rows="3"></textarea>
+          </div>
+        </div>
+
+        <div class="adm-card">
+          <div class="adm-card-header">
+            <h2 class="adm-card-title">Core Strategic Pillars (4 Items)</h2>
+          </div>
+          <div class="repeatable-list" id="pillarsListContainer">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           TAB: EXPERIENCE TIMELINE
+           ===================================================================== -->
+      <section class="tab-pane" id="pane-experience">
+        <div class="pane-header">
+          <div>
+            <h1 class="pane-title">Experience &amp; Career Timeline</h1>
+            <p class="pane-desc">Manage career roles, dates, responsibilities, and bulleted achievements.</p>
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="adm-btn adm-btn-secondary" onclick="window.AdminController.addNewExperience()">+ Add New Role</button>
+            <button class="adm-btn adm-btn-primary" onclick="window.AdminController.saveExperience()">Save Timeline</button>
+          </div>
+        </div>
+
+        <div class="repeatable-list" id="experienceListContainer">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           TAB: SELECTED WORK / PORTFOLIO
+           ===================================================================== -->
+      <section class="tab-pane" id="pane-work">
+        <div class="pane-header">
+          <div>
+            <h1 class="pane-title">Selected Work &amp; Case Studies</h1>
+            <p class="pane-desc">Manage documented projects, scopes, and verified metric badges.</p>
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="adm-btn adm-btn-secondary" onclick="window.AdminController.addNewProject()">+ Add Project</button>
+            <button class="adm-btn adm-btn-primary" onclick="window.AdminController.saveWork()">Save Projects</button>
+          </div>
+        </div>
+
+        <div class="repeatable-list" id="workListContainer">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           TAB: SKILLS & CATEGORIES
+           ===================================================================== -->
+      <section class="tab-pane" id="pane-skills">
+        <div class="pane-header">
+          <div>
+            <h1 class="pane-title">Skills &amp; Expertise Categories</h1>
+            <p class="pane-desc">Grouped skill categories and tags (clean typography, no fake percentage bars).</p>
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="adm-btn adm-btn-secondary" onclick="window.AdminController.addNewSkillCategory()">+ Add Category</button>
+            <button class="adm-btn adm-btn-primary" onclick="window.AdminController.saveSkills()">Save Skills</button>
+          </div>
+        </div>
+
+        <div class="repeatable-list" id="skillsListContainer">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           TAB: EDUCATION
+           ===================================================================== -->
+      <section class="tab-pane" id="pane-education">
+        <div class="pane-header">
+          <div>
+            <h1 class="pane-title">Education &amp; Academic Foundation</h1>
+            <p class="pane-desc">Degrees, educational institutions, dates, and focus areas.</p>
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="adm-btn adm-btn-secondary" onclick="window.AdminController.addNewEducation()">+ Add Degree</button>
+            <button class="adm-btn adm-btn-primary" onclick="window.AdminController.saveEducation()">Save Education</button>
+          </div>
+        </div>
+
+        <div class="repeatable-list" id="educationListContainer">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           TAB: CERTIFICATIONS
+           ===================================================================== -->
+      <section class="tab-pane" id="pane-certifications">
+        <div class="pane-header">
+          <div>
+            <h1 class="pane-title">Verified Certifications</h1>
+            <p class="pane-desc">Industry credentials, simulations, and course certificates.</p>
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="adm-btn adm-btn-secondary" onclick="window.AdminController.addNewCertification()">+ Add Certification</button>
+            <button class="adm-btn adm-btn-primary" onclick="window.AdminController.saveCertifications()">Save Certs</button>
+          </div>
+        </div>
+
+        <div class="repeatable-list" id="certsListContainer">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           TAB: AWARDS & HONORS
+           ===================================================================== -->
+      <section class="tab-pane" id="pane-awards">
+        <div class="pane-header">
+          <div>
+            <h1 class="pane-title">Awards &amp; Recognition</h1>
+            <p class="pane-desc">Competitions, case-solving challenges, and workshop accolades.</p>
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="adm-btn adm-btn-secondary" onclick="window.AdminController.addNewAward()">+ Add Award</button>
+            <button class="adm-btn adm-btn-primary" onclick="window.AdminController.saveAwards()">Save Awards</button>
+          </div>
+        </div>
+
+        <div class="repeatable-list" id="awardsListContainer">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           TAB: BEYOND MARKETING
+           ===================================================================== -->
+      <section class="tab-pane" id="pane-beyond">
+        <div class="pane-header">
+          <div>
+            <h1 class="pane-title">Beyond Marketing</h1>
+            <p class="pane-desc">Photography discipline, languages, and academic research interests.</p>
+          </div>
+          <button class="adm-btn adm-btn-primary" onclick="window.AdminController.saveBeyond()">Save Beyond</button>
+        </div>
+
+        <div class="adm-card">
+          <div class="adm-card-header">
+            <h2 class="adm-card-title">Photography (Visual Arts)</h2>
+          </div>
+          <div class="adm-form-group">
+            <label class="adm-label" for="beyondPhotography">Photography Experience &amp; Creative Approach</label>
+            <textarea id="beyondPhotography" class="adm-textarea" rows="3"></textarea>
+          </div>
+        </div>
+
+        <div class="adm-card">
+          <div class="adm-card-header">
+            <h2 class="adm-card-title">Languages</h2>
+          </div>
+          <div class="adm-form-row">
+            <div class="adm-form-group">
+              <label class="adm-label" for="lang1">Language 1</label>
+              <input type="text" id="lang1" class="adm-input" value="Bengali">
+            </div>
+            <div class="adm-form-group">
+              <label class="adm-label" for="langLevel1">Proficiency 1</label>
+              <input type="text" id="langLevel1" class="adm-input" value="Native">
+            </div>
+          </div>
+          <div class="adm-form-row">
+            <div class="adm-form-group">
+              <label class="adm-label" for="lang2">Language 2</label>
+              <input type="text" id="lang2" class="adm-input" value="English">
+            </div>
+            <div class="adm-form-group">
+              <label class="adm-label" for="langLevel2">Proficiency 2</label>
+              <input type="text" id="langLevel2" class="adm-input" value="Professional Proficiency">
+            </div>
+          </div>
+          <div class="adm-form-group">
+            <label class="adm-label" for="langNote">Language Proficiency Context</label>
+            <input type="text" id="langNote" class="adm-input">
+          </div>
+        </div>
+
+        <div class="adm-card">
+          <div class="adm-card-header">
+            <h2 class="adm-card-title">Research Interests (3 Topics)</h2>
+          </div>
+          <div class="adm-form-row" id="researchContainer">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           TAB: INBOX / DIRECT MESSAGES
+           ===================================================================== -->
+      <section class="tab-pane" id="pane-inbox">
+        <div class="pane-header">
+          <div>
+            <h1 class="pane-title">Direct Notes &amp; Inquiries</h1>
+            <p class="pane-desc">Messages submitted by visitors through the contact form on your digital CV.</p>
+          </div>
+          <button class="adm-btn adm-btn-danger adm-btn-sm" id="clearAllNotesBtn">Clear All Inquiries</button>
+        </div>
+
+        <div class="repeatable-list" id="inboxListContainer">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Toast Notification Feedback -->
+  <div class="adm-toast" id="admToast">Changes Saved &amp; Live.</div>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
